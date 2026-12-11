@@ -28,6 +28,7 @@ AI との会話と、そこで育ったキャラクターの記録を、特定�
 | [設計原則](docs/design-principles.md) | 正式承認済みの12原則（v0.3） |
 | [アーキテクチャ](docs/architecture.md) | 記録の層（L0-R / L0-S / L1〜L3）、同期・バックアップ・継承の概念構成、未決事項 |
 | [ADR-0001](docs/decisions/ADR-0001-repository-policy.md) | Git では設計文書のみを管理する決定 |
+| [ADR-0002](docs/decisions/ADR-0002-original-receipt.md) | 受領原本（L0-R）の受領手順と保存先（提案） |
 
 ## 進め方
 
