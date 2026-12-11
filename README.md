@@ -29,6 +29,7 @@ AI との会話と、そこで育ったキャラクターの記録を、特定�
 | [アーキテクチャ](docs/architecture.md) | 記録の層（L0-R / L0-S / L1〜L3）、同期・バックアップ・継承の概念構成、未決事項 |
 | [複数実行インスタンス間の記憶同期](docs/concurrent-memory-sync.md) | 並行実行と Commit / Sync の設計構想（提案） |
 | [ADR-0001](docs/decisions/ADR-0001-repository-policy.md) | Git では設計文書のみを管理する決定 |
+| [ADR-0002](docs/decisions/ADR-0002-original-receipt.md) | 受領原本（L0-R）の受領手順と保存先（提案） |
 | [ラベルの運用ルール](docs/labels.md) | 誰の番かを示す待ちラベルの使い方 |
 
 ## 進め方
