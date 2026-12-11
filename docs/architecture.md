@@ -26,6 +26,8 @@
   検索 → 文脈の構築（Context Builder） → AI
 ```
 
+上図は公式エクスポートから始める現行の経路を示す。複数の会話環境・取得方式を含む上位の設計方針は [ADR-0003](decisions/ADR-0003-original-record-acquisition.md) を参照する（採否は同 ADR に従う）。公式エクスポートの具体的な受領手順は [ADR-0002](decisions/ADR-0002-original-receipt.md) に従う。
+
 閲覧と編集には Markdown のツール（たとえば Obsidian）を使う想定だが、それは**閲覧と編集の窓**であり、記録の正本ではない。
 
 ## 2. 記録の層
@@ -135,6 +137,8 @@ L0-R を残している限り、L0-S から一つの会話を消しても、そ�
 採否は各 ADR の「状態」に従う。
 
 - Git で管理するのは設計文書と ADR のみであること（[ADR-0001](decisions/ADR-0001-repository-policy.md)）
+- 公式エクスポートの受領手順と保存先（[ADR-0002](decisions/ADR-0002-original-receipt.md)）
+- 会話原本の保全と複数環境からのデータ取得に関する上位方針（[ADR-0003](decisions/ADR-0003-original-record-acquisition.md)、提案）
 
 ### 未決事項（今回は決定しない）
 
