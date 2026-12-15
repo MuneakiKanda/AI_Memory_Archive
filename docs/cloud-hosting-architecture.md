@@ -2,7 +2,7 @@
 
 - 状態：提案・未承認（参考構想。正式な技術選定ではない）
 - 起案日：2026-12-15
-- 改訂：2026-12-15（PR #8 の独立レビュー反映版）
+- 改訂：2026-12-15（PR #8 の独立レビュー反映・Azure Arc の評価理由追記版）
 - 閲覧用：[HTML 版](cloud-hosting-architecture.html)（節目で生成するスナップショット。設計の正本は本 Markdown、図の正本は本文の Mermaid とする。差異があれば正本を優先し、レビュー反映・マージ前および重要な改訂の節目で HTML を再生成・照合する。節目の間は版の差があり得る。HTML に独立した設計変更を加えない）
 - 関連：[設計原則](design-principles.md)、[アーキテクチャ](architecture.md)、[並行同期構想](concurrent-memory-sync.md)、[ADR-0001](decisions/ADR-0001-repository-policy.md)、[ADR-0002](decisions/ADR-0002-original-receipt.md)、[ADR-0003](decisions/ADR-0003-original-record-acquisition.md)
 
@@ -17,6 +17,8 @@
 ## 2. 候補比較
 
 小規模な個人向け API から段階的に拡張する前提での定性的評価。絶対的な製品性能・価格比較ではなく、候補順位を導出した評価表でもない。Azure を優先する理由はオーナーとの方向性の合意と、小規模 API と必要時のバッチ処理を Container Apps / Jobs で構成する案への期待である。AWS や Google Cloud に対する優位性が検証済みという意味ではない。
+
+オーナーが Azure を優先検討する戦略的な理由として、Azure Arc を活用した将来のハイブリッド・マルチクラウド環境への拡張性を評価する。Azure 外の対応する Windows / Linux サーバー・仮想マシンや Kubernetes クラスターを Azure Resource Manager の管理体系に組み込み、管理プレーンの統合とワークロードの分散を両立する可能性を重視する。Azure Arc の採用自体は未決であり、初期構成の必須要件としない。
 
 | 評価軸 | Azure | AWS | Google Cloud | VPS | ローカル・オンプレミス |
 | --- | --- | --- | --- | --- | --- |
@@ -122,6 +124,7 @@ PostgreSQL をメタデータ・記憶カタログの第一候補とする。受
 - 業務ロジックをクラウド固有の SDK や API から可能な範囲で分離し、標準的なコンテナ・DB・データ形式を活用する。
 - データの論理エクスポート、DB のダンプと復元、派生データと関連メタデータの移行、設定・形式・版の説明を整備する。クラウド固有のバックアップだけを唯一の移行手段にしない。
 - Azure の認証、キュー、ストレージ等の機能は利用価値と移行負担を比較して採用する。すべての機能を共通化するための過剰な抽象化や、複数クラウドでの同時稼働は要求しない。
+- Azure Arc による管理の一元化は、クラウド固有サービスの互換性・自動移行や PostgreSQL の可搬性を保証しない。管理プレーンの障害・侵害が複数環境へ波及するリスクを評価し、対象リソース、管理権限、通信・監視データの範囲、切断時の運用、管理基盤からの離脱方法を後続設計で定める。独立した L0-R 原本保全領域を Arc の管理下に置くことは前提とせず、既存の信頼境界・独立性を維持する。
 - IaC の再現性と、データ自体のバックアップ・復元可能性を区別する。Terraform state、環境固有設定、秘密情報、実装コードの管理方針は後続 ADR で扱う。公開 Git に記録を入れない。
 
 ## 7. 段階的なロードマップ（参考）
@@ -148,6 +151,7 @@ PostgreSQL をメタデータ・記憶カタログの第一候補とする。受
 | 受領・処理境界 | Push / Commit の受領専用境界から独立 L0-R 保全への受け渡し、一時保管・検証・再試行・保全完了条件、通常ジョブと隔離加工ジョブの実行・起動・認可の分離 |
 | バックアップと削除 | マネージド自動バックアップ・PITR・ソフト削除・不変ポリシーの保持制約、会話単位の削除要求との両立、バックアップから消去されるまでの許容最大日数、復元時に削除済み記録を再提供する前の削除再適用、鍵の扱いと削除証跡の最小化 |
 | 可搬性 | 別環境への DB・派生データ・設定の復元、依存機能の交換、復元手順の文書化 |
+| ハイブリッド・マルチクラウド管理 | Azure Arc 等の適用要否、対応リソース・機能・費用、管理権限の波及範囲、通信と監視データ、切断時の運用・離脱、原本保全領域の独立性 |
 | 運用 | 取得経路の責任主体、インフラと実装の管理、運用負担、障害時の手順 |
 
 バックアップの保持期間満了や復元時の削除再適用は検証候補であり、即時物理削除を保証するものでも、削除の延期や暗号鍵の破棄を承認するものでもない。削除要求と既存原則を満たせるかを確認し、満たせない方式は採用しない。許容日数・具体的手段は未決。
@@ -164,3 +168,4 @@ PostgreSQL をメタデータ・記憶カタログの第一候補とする。受
 - [Azure Container Apps のマネージド ID](https://learn.microsoft.com/en-us/azure/container-apps/managed-identity)
 - [Azure Database for PostgreSQL Flexible Server の計算・ストレージ構成](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-compute-storage)
 - [Azure Database for PostgreSQL のバックアップと復元](https://learn.microsoft.com/en-us/azure/postgresql/backup-restore/concepts-backup-restore)
+- [Azure Arc の概要](https://learn.microsoft.com/en-us/azure/azure-arc/overview)
