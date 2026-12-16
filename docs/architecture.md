@@ -138,7 +138,7 @@ L0-R を残している限り、L0-S から一つの会話を消しても、そ�
 
 - Git で管理するのは設計文書と ADR のみであること（[ADR-0001](decisions/ADR-0001-repository-policy.md)）
 - 公式エクスポートの受領手順と保存先（[ADR-0002](decisions/ADR-0002-original-receipt.md)）
-- 会話原本の保全と複数環境からのデータ取得に関する上位方針（[ADR-0003](decisions/ADR-0003-original-record-acquisition.md)、提案）
+- 会話原本の保全と複数環境からのデータ取得に関する上位方針（[ADR-0003](decisions/ADR-0003-original-record-acquisition.md)）
 
 ### 未決事項（今回は決定しない）
 
