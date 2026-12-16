@@ -30,9 +30,11 @@ AI との会話と、そこで育ったキャラクターの記録を、特定�
 | [複数実行インスタンス間の記憶同期](docs/concurrent-memory-sync.md) | 並行実行と Commit / Sync の設計構想（提案） |
 | [クラウドホスティング](docs/cloud-hosting-architecture.md)（[閲覧用 HTML](docs/cloud-hosting-architecture.html)） | サーバーのクラウド候補・技術スタック・物理配置・可搬性（参考構想） |
 | [ADR-0001](docs/decisions/ADR-0001-repository-policy.md) | Git では設計文書のみを管理する決定 |
-| [ADR-0002](docs/decisions/ADR-0002-original-receipt.md) | 公式エクスポートの受領手順と保存先（採用済み） |
-| [ADR-0003](docs/decisions/ADR-0003-original-record-acquisition.md) | 会話原本の保全・複数環境からのデータ取得・横断管理（提案） |
+| [ADR-0002](docs/decisions/ADR-0002-original-receipt.md) | 公式エクスポートの受領手順と保存先 |
+| [ADR-0003](docs/decisions/ADR-0003-original-record-acquisition.md) | 会話原本の保全・複数環境からのデータ取得・横断管理 |
 | [ラベルの運用ルール](docs/labels.md) | 誰の番かを示す待ちラベルの使い方 |
+
+ADR の採否は、各 ADR の「状態」欄を参照してください。
 
 ## 進め方
 

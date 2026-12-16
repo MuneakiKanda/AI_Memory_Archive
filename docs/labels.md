@@ -2,7 +2,7 @@
 
 - 状態：試行（2026-11-05 導入）。変更は Issue で提案し、プロジェクトオーナー（主催者さん）の承認で決める
 - 共通：同じ内容のルールを、MuneakiKanda の AI 関連リポジトリで共通に使う。各リポジトリ固有の補足は最後の節に書く
-- 改訂：2026-12-15、役割ラベルの追加（[Issue #9](https://github.com/MuneakiKanda/AI_Memory_Archive/issues/9) の提案をオーナー承認済み。改訂案はレビュー・マージ後に適用）。役割ラベルはまず AI Memory Archive で試行し、対象リポジトリを明確にしたうえで順次展開する
+- 改訂：2026-12-15、役割ラベルの追加（[Issue #9](https://github.com/MuneakiKanda/AI_Memory_Archive/issues/9) の提案をオーナーが承認し、PR #10 のマージにより適用）。役割ラベルはまず AI Memory Archive で試行し、対象リポジトリを明確にしたうえで順次展開する
 
 ## 1. 目的
 
