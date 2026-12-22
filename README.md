@@ -33,6 +33,7 @@ AI との会話と、そこで育ったキャラクターの記録を、特定�
 | [ADR-0002](docs/decisions/ADR-0002-original-receipt.md) | 公式エクスポートの受領手順と保存先 |
 | [ADR-0003](docs/decisions/ADR-0003-original-record-acquisition.md) | 会話原本の保全・複数環境からのデータ取得・横断管理 |
 | [ラベルの運用ルール](docs/labels.md) | 誰の番かを示す待ちラベルの使い方 |
+| [工程管理の運用ルール](docs/project-management.md) | ボードの Status・Phase、依存関係、点検、承認の記録（試行） |
 
 ADR の採否は、各 ADR の「状態」欄を参照してください。
 
